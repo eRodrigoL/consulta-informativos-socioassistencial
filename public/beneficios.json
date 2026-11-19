@@ -1,0 +1,110 @@
+{
+  "paginas": [],
+  "beneficios": [],
+  "salariosMinimos": [],
+  "atualizacoes": [],
+  "navegacao": [
+    {
+      "id": "atualizacoes",
+      "rotulo": "Atualizações"
+    },
+    {
+      "id": "atendimentos",
+      "rotulo": "Atendimentos do CRAS",
+      "fichaId": "atendimentos",
+      "filhos": [
+        {
+          "id": "PAIF",
+          "rotulo": "Serviço de Proteção e Atendimento Integral à Família",
+          "fichaId": "PAIF"
+        },
+        {
+          "id": "SCFV",
+          "rotulo": "Serviço de Convivência e Fortalecimento de Vínculos",
+          "fichaId": "SCFV"
+        },
+        {
+          "id": "orientacao",
+          "rotulo": "Orientação e encaminhamentos",
+          "fichaId": "orientacao"
+        },
+        {
+          "id": "equipe-referencia",
+          "rotulo": "Equipe de referência e atribuições",
+          "fichaId": "equipe-referencia"
+        }
+      ]
+    },
+    {
+      "id": "cadastro-unico",
+      "rotulo": "Cadastro Único",
+      "fichaId": "cadastro-unico",
+      "filhos": [
+        {
+          "id": "cadastro-maua",
+          "rotulo": "Inscrição e atualização em Mauá",
+          "fichaId": "cadastro-maua"
+        },
+        {
+          "id": "programas-cadastro",
+          "rotulo": "Programas que usam o cadastro",
+          "fichaId": "programas-cadastro"
+        }
+      ]
+    },
+    {
+      "id": "beneficios",
+      "rotulo": "Benefícios",
+      "fichaId": "beneficios",
+      "filhos": [
+        {
+          "id": "eventuais-maua",
+          "rotulo": "Benefícios eventuais de Mauá",
+          "fichaId": "eventuais-maua",
+          "filhos": [
+            {
+              "id": "eventual-nascimento",
+              "rotulo": "Benefício eventual por nascimento",
+              "fichaId": "eventual-nascimento"
+            },
+            {
+              "id": "eventual-morte",
+              "rotulo": "Benefício eventual por morte de membro familiar",
+              "fichaId": "eventual-morte"
+            },
+            {
+              "id": "eventual-vulnerabilidade",
+              "rotulo": "Benefício eventual por vulnerabilidade temporária",
+              "fichaId": "eventual-vulnerabilidade"
+            },
+            {
+              "id": "eventual-emergencia",
+              "rotulo": "Benefício eventual por emergência ou calamidade pública",
+              "fichaId": "eventual-emergencia"
+            }
+          ]
+        },
+        {
+          "id": "bpc",
+          "rotulo": "Benefício de Prestação Continuada (BPC)",
+          "fichaId": "bpc"
+        },
+        {
+          "id": "auxilio-inclusao",
+          "rotulo": "Auxílio-Inclusão",
+          "fichaId": "auxilio-inclusao"
+        },
+        {
+          "id": "bolsa-familia",
+          "rotulo": "Programa Bolsa Família",
+          "fichaId": "bolsa-familia"
+        },
+        {
+          "id": "gas-do-povo",
+          "rotulo": "Gás do Povo",
+          "fichaId": "gas-do-povo"
+        }
+      ]
+    }
+  ]
+}
