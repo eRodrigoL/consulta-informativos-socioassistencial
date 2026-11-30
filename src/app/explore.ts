@@ -273,11 +273,23 @@ export class Explore {
     if (this.telaEstreita?.matches) this.menuAberto.set(false);
   }
 
+  protected readonly notaAberta = signal<{ numero: number; item?: string; origem: HTMLElement } | null>(null);
+
   protected irParaNota(evento: Event, numero: number) {
     evento.preventDefault();
     const nota = this.document.getElementById(`nota-${numero}`);
-    nota?.focus();
-    nota?.scrollIntoView({ block: 'nearest' });
+    const origem = evento.currentTarget as HTMLElement;
+    if (!nota) return;
+    this.notaAberta.set({ numero, item: this.item()?.id, origem });
+    nota.focus();
+    nota.scrollIntoView({ block: 'nearest' });
+  }
+
+  protected voltarDaNota() {
+    const nota = this.notaAberta();
+    this.notaAberta.set(null);
+    nota?.origem.focus();
+    nota?.origem.scrollIntoView({ block: 'nearest' });
   }
 
   protected formatarMoeda(centavos: number) {
