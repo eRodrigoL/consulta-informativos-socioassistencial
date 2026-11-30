@@ -51,11 +51,30 @@ h1, h2, p { margin: 0; }
 
 app-root:has(> .explore-page) { height: 100dvh; }
 .explore-page { display: flex; flex-direction: column; min-height: 0; }
-.explore-page + footer { flex-shrink: 0; }
-.explore-page + footer .wrap {
+.explore-page + footer { display: none; }
+.consulta-footer { flex-shrink: 0; padding-block: .65rem; }
+.consulta-footer .wrap {
   width: auto;
   margin-inline: .9rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
 }
+.consulta-footer input {
+  min-width: 0;
+  flex: 1;
+  padding: .45rem .65rem;
+  border: 1px solid var(--border);
+  border-radius: .35rem;
+  background: inherit;
+  color: inherit;
+  font: inherit;
+}
+.consulta-footer span { text-align: right; }
+.consulta-footer input:focus-visible { outline: 2px solid var(--accent); }
+.topic-detail mark, .topic-tree mark { background: #f6d18b; color: inherit; }
+.topic-detail li[id^='nota-']:focus { outline: 2px solid var(--accent); }
+.search-empty { padding-inline: .75rem; }
 .topics {
   --largura-recolhida: 3.5rem;
   --largura-menu: clamp(14rem, 25vw, 22rem);

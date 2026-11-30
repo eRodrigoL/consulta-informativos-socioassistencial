@@ -16,26 +16,29 @@
       </svg>
     </button>
     <nav id="menu-assuntos" class="topic-tree" aria-label="Assuntos" [inert]="!menuAberto()">
-      <ng-container *ngTemplateOutlet="ramos; context: { $implicit: arvore() }" />
+      <ng-container *ngTemplateOutlet="ramos; context: { $implicit: arvoreFiltrada() }" />
+      @if (termos().length && !arvoreFiltrada().length) {
+        <p class="search-empty" role="status">Nenhum assunto encontrado.</p>
+      }
     </nav>
   </aside>
 
   <article class="topic-detail" tabindex="0" aria-labelledby="titulo-assunto" aria-live="polite">
-    <h1 id="titulo-assunto">{{ beneficio()?.titulo ?? pagina()?.titulo ?? item()?.rotulo ?? 'Assuntos' }}</h1>
+    <h1 id="titulo-assunto"><ng-container *ngTemplateOutlet="texto; context: { $implicit: beneficio()?.titulo ?? pagina()?.titulo ?? item()?.rotulo ?? 'Assuntos' }" /></h1>
     @if (previa()) { <p><strong>Prévia editorial</strong></p> }
     @if (catalogo() === null) {
       <p>O catálogo está indisponível no momento.</p>
     } @else if (!catalogo()) {
       <p>Carregando assuntos…</p>
     } @else if (!item()) {
-      <p>Nenhum assunto disponível.</p>
+      <p>{{ termos().length ? 'Nenhum assunto corresponde à busca.' : 'Nenhum assunto disponível.' }}</p>
     } @else if (item()?.id === 'atualizacoes') {
       <p><strong>Últimos 30 dias</strong></p>
       @for (atualizacao of atualizacoes(); track atualizacao.id) {
         <section>
-          <h3>{{ atualizacao.titulo }}</h3>
+          <h3><ng-container *ngTemplateOutlet="texto; context: { $implicit: atualizacao.titulo }" /></h3>
           <time [attr.datetime]="atualizacao.publicadaEm">{{ atualizacao.publicadaEm }}</time>
-          <p>{{ atualizacao.resumo }}</p>
+          <p><ng-container *ngTemplateOutlet="texto; context: { $implicit: atualizacao.resumo }" /></p>
           @if (atualizacao.efeitosEm; as data) {
             <p>Início dos efeitos: <time [attr.datetime]="data">{{ data }}</time></p>
           }
@@ -49,46 +52,44 @@
         <p>Nenhuma atualização publicada neste período.</p>
       }
     } @else if (beneficio(); as ficha) {
-      <p>{{ ficha.territorio || ficha.abrangencia }}</p>
+      <p><ng-container *ngTemplateOutlet="texto; context: { $implicit: ficha.territorio || ficha.abrangencia }" /></p>
       <h3>Descrição</h3>
       @if (ficha.descricao; as descricao) {
-        <p>{{ descricao }}</p>
+        <p><ng-container *ngTemplateOutlet="texto; context: { $implicit: descricao }" /></p>
       }
-      <p>{{ formatarCriterio(ficha.direito) }}</p>
+      <p><ng-container *ngTemplateOutlet="texto; context: { $implicit: formatarCriterio(ficha.direito) }" /></p>
       @if (ficha.publico; as publico) {
         <h3>Quem tem direito</h3>
-        <p>{{ formatarCriterio(publico) }}</p>
+        <p><ng-container *ngTemplateOutlet="texto; context: { $implicit: formatarCriterio(publico) }" /></p>
       }
-      <h3>Requisitos para obter</h3>
-      <p class="criteria">{{ formatarCriterio(ficha.obtencao) }}</p>
+      <h3><ng-container *ngTemplateOutlet="destaque; context: { $implicit: 'Requisitos para obter' }" /></h3>
+      <p class="criteria"><ng-container *ngTemplateOutlet="texto; context: { $implicit: formatarCriterio(ficha.obtencao) }" /></p>
       <h3>{{ ficha.id.startsWith('eventual-') ? 'Duração e continuidade' : 'Requisitos para manter' }}</h3>
-      <p class="criteria">{{ formatarCriterio(ficha.manutencao) }}</p>
+      <p class="criteria"><ng-container *ngTemplateOutlet="texto; context: { $implicit: formatarCriterio(ficha.manutencao) }" /></p>
       @if (ficha.solicitacao; as fluxo) {
         <h3>Fluxo de atendimento</h3>
         <ol>
           @for (passo of fluxo.split('\n'); track $index) {
             @if (passo.trim()) {
-              <li>{{ passo.trim() }}</li>
+              <li><ng-container *ngTemplateOutlet="texto; context: { $implicit: passo.trim() }" /></li>
             }
           }
         </ol>
       }
       <h3>Fontes oficiais</h3>
-      <ul>
-        @for (fonte of ficha.fontes; track $index) {
-          <li><a target="_blank" rel="noopener" [href]="fonte.url">{{ fonte.titulo }}</a> · {{ fonte.trecho }}</li>
-        }
+      <ol>
+        <ng-container *ngTemplateOutlet="fontesOficiais; context: { $implicit: ficha.fontes }" />
         @if (salarioMinimo(); as salario) {
           <li><a target="_blank" rel="noopener" [href]="salario.fonte.url">{{ salario.fonte.titulo }}</a> · {{ salario.fonte.trecho }}</li>
         }
-      </ul>
+      </ol>
     } @else {
       @for (bloco of blocosDescricao(); track $index) {
         @if (bloco.titulo) {
-          <h2>{{ bloco.titulo }}</h2>
+          <h2><ng-container *ngTemplateOutlet="texto; context: { $implicit: bloco.titulo }" /></h2>
         }
         @if (bloco.texto) {
-          <p class="criteria">{{ bloco.texto }}</p>
+          <p class="criteria"><ng-container *ngTemplateOutlet="texto; context: { $implicit: bloco.texto }" /></p>
         }
       }
       @if (item()?.fichaId && !pagina()) {
@@ -100,35 +101,72 @@
       @if (item()?.filhos; as filhos) {
         <ul>
           @for (filho of filhos; track filho.id) {
-            <li><a routerLink="/explorar" [queryParams]="{ secao: filho.id, beneficio: null }" queryParamsHandling="merge">{{ filho.rotulo }}</a></li>
+            <li><a routerLink="/explorar" [queryParams]="{ secao: filho.id, beneficio: null }" queryParamsHandling="merge"><ng-container *ngTemplateOutlet="destaque; context: { $implicit: filho.rotulo }" /></a></li>
           }
         </ul>
       }
       @if (pagina()?.fontes; as fontes) {
         <h2>Fontes oficiais</h2>
-        <ul>
-          @for (fonte of fontes; track $index) {
-            <li><a target="_blank" rel="noopener" [href]="fonte.url">{{ fonte.titulo }}</a> · {{ fonte.trecho }}</li>
-          }
-        </ul>
+        <ol>
+          <ng-container *ngTemplateOutlet="fontesOficiais; context: { $implicit: fontes }" />
+        </ol>
       }
     }
   </article>
 </main>
+
+<footer class="consulta-footer">
+  <div class="wrap">
+    <input #campo type="search" aria-label="Buscar nos assuntos" aria-controls="menu-assuntos"
+      placeholder="Buscar nos assuntos" [value]="busca()"
+      (input)="busca.set(campo.value); menuAberto.set(true)"
+      (keydown.escape)="busca.set('')" />
+    <span>Desenvolvedor <a href="https://github.com/eRodrigoL">eRodrigoL</a></span>
+  </div>
+</footer>
+
+<ng-template #texto let-conteudo>
+  @for (parte of trechos(conteudo); track $index) {
+    @if (parte.nota; as numero) {
+      <sup><a [attr.href]="'#nota-' + numero" [attr.aria-label]="'Nota ' + numero"
+        (click)="irParaNota($event, numero)">{{ numero }}</a></sup>
+    } @else if (parte.destino; as destino) {
+      <a routerLink="/explorar" [queryParams]="{ secao: destino, beneficio: null }"
+        queryParamsHandling="merge" (click)="seguirVinculo($event, destino)"><ng-container *ngTemplateOutlet="destaque; context: { $implicit: parte.texto }" /></a>
+    } @else {
+      <ng-container *ngTemplateOutlet="destaque; context: { $implicit: parte.texto }" />
+    }
+  }
+</ng-template>
+
+<ng-template #destaque let-conteudo>
+  @for (parte of destacar(conteudo); track $index) {
+    @if (parte.marcado) {<mark>{{ parte.texto }}</mark>} @else {<ng-container>{{ parte.texto }}</ng-container>}
+  }
+</ng-template>
+
+<ng-template #fontesOficiais let-fontes>
+  @for (fonte of fontes; track $index) {
+    <li [id]="'nota-' + ($index + 1)" tabindex="-1">
+      <a target="_blank" rel="noopener" [href]="fonte.url"><ng-container *ngTemplateOutlet="destaque; context: { $implicit: fonte.titulo }" /></a>
+      · <ng-container *ngTemplateOutlet="destaque; context: { $implicit: fonte.trecho }" />
+    </li>
+  }
+</ng-template>
 
 <ng-template #ramos let-itens>
   @for (ramo of itens; track ramo.id) {
     @if (ramo.filhos) {
       <details open>
         <summary>
-          <a routerLink="/explorar" [queryParams]="{ secao: ramo.id, beneficio: null }" queryParamsHandling="merge" [attr.aria-current]="item()?.id === ramo.id ? 'page' : null">{{ ramo.rotulo }}</a>
+          <a routerLink="/explorar" [queryParams]="{ secao: ramo.id, beneficio: null }" queryParamsHandling="merge" (click)="seguirVinculo($event, ramo.id)" [attr.aria-current]="item()?.id === ramo.id ? 'page' : null"><ng-container *ngTemplateOutlet="destaque; context: { $implicit: ramo.rotulo }" /></a>
         </summary>
         <div class="topic-children">
           <ng-container *ngTemplateOutlet="ramos; context: { $implicit: ramo.filhos }" />
         </div>
       </details>
     } @else {
-      <a routerLink="/explorar" [queryParams]="{ secao: ramo.id, beneficio: null }" queryParamsHandling="merge" [attr.aria-current]="item()?.id === ramo.id ? 'page' : null">{{ ramo.rotulo }}</a>
+      <a routerLink="/explorar" [queryParams]="{ secao: ramo.id, beneficio: null }" queryParamsHandling="merge" (click)="seguirVinculo($event, ramo.id)" [attr.aria-current]="item()?.id === ramo.id ? 'page' : null"><ng-container *ngTemplateOutlet="destaque; context: { $implicit: ramo.rotulo }" /></a>
     }
   }
 </ng-template>
