@@ -51,14 +51,18 @@ export function exportarNavegacao(registros, fichas, podeExportar) {
     [...itens.values()].filter(({ ficha }) => ficha && !fichas.has(ficha)).map(({ no }) => no),
   );
 
-  function filtrar(ramos) {
-    return ramos.filter((no) => {
+  function filtrar(ramos, pai) {
+    const visiveis = ramos.filter((no) => {
       if (no.filhos) {
-        no.filhos = filtrar(no.filhos);
+        no.filhos = filtrar(no.filhos, no.id);
         if (!no.filhos.length) delete no.filhos;
       }
       return no.filhos || !fichasOcultas.has(no);
     });
+    if (pai !== 'SCFV') {
+      visiveis.sort((a, b) => a.rotulo.localeCompare(b.rotulo, 'pt-BR') || a.id.localeCompare(b.id));
+    }
+    return visiveis;
   }
 
   return filtrar(raizes);
