@@ -46,7 +46,7 @@ Para conferir conteúdo em revisão na máquina de desenvolvimento, rode `npm ru
 
 ### Navegação
 
-A tabela **Navegação** define a árvore de assuntos. Cada registro tem **Nome**, **Identificador** estável, **Ordem** entre itens do mesmo nível, **Situação**, **Item pai** e **Ficha** opcional. Deixe **Item pai** em branco para criar um item no primeiro nível. Para criar um subnível, vincule um único pai. Vincule uma única ficha para exibir seu conteúdo. Preserve o identificador ao renomear um item para manter seus links diretos.
+A tabela **Navegação** define a árvore de assuntos. Cada registro tem **Nome**, **Identificador** estável, **Ordem** para a sequência das faixas etárias do SCFV, **Situação**, **Item pai** e **Ficha** opcional. **Atualizações** vem primeiro na raiz. Os demais itens são ordenados alfabeticamente pelo **Nome** em cada nível. Os filhos diretos de SCFV seguem a ordem das faixas etárias. Deixe **Item pai** em branco para criar um item no primeiro nível. Para criar um subnível, vincule um único pai. Vincule uma única ficha para exibir seu conteúdo. Preserve o identificador ao renomear um item para manter seus links diretos.
 
 Em produção, a árvore inclui itens **Publicada**. A prévia também inclui **Rascunho** e **Em revisão**. Arquivar um item oculta seus descendentes. A ficha vinculada segue o filtro editorial. Um item com ficha indisponível ainda pode servir como grupo se tiver descendentes visíveis. Os identificadores `atualizacoes` e `beneficios` habilitam, respectivamente, a lista de atualizações e a exibição do salário mínimo na página. Para publicar mudanças da base, gere uma nova implantação.
 
