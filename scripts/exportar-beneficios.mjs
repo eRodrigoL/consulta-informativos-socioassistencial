@@ -43,12 +43,12 @@ const [fichas, fundamentos, documentos, parametros, revisoes, navegacao] = await
 
 const fontes = new Map(documentos.map(({ id, fields }) => [id, fields]));
 
-function referencia(ids, trecho) {
+function referencia(ids, trecho, id) {
   const fonte = ids?.length === 1 ? fontes.get(ids[0]) : undefined;
   if (!fonte?.['URL oficial']?.startsWith('https://') || !fonte.Título || !trecho) {
     throw new Error('A publicação exige uma fonte oficial com referência específica.');
   }
-  return { titulo: fonte.Título, url: fonte['URL oficial'], trecho };
+  return { id, titulo: fonte.Título, url: fonte['URL oficial'], trecho };
 }
 
 function podeExportar(situacao, aprovada) {
@@ -58,7 +58,7 @@ function podeExportar(situacao, aprovada) {
 function referenciasDaFicha(id) {
   return fundamentos
     .filter(({ fields }) => fields.Ficha?.includes(id))
-    .map(({ fields }) => referencia(fields.Fonte, fields['Referência específica']));
+    .map(({ fields }) => referencia(fields.Fonte, fields['Referência específica'], fields.ID));
 }
 
 const publicaveis = fichas.filter(({ fields }) =>

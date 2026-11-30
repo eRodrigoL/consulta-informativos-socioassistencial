@@ -49,3 +49,9 @@ Para conferir conteúdo em revisão na máquina de desenvolvimento, rode `npm ru
 A tabela **Navegação** define a árvore de assuntos. Cada registro tem **Nome**, **Identificador** estável, **Ordem** entre itens do mesmo nível, **Situação**, **Item pai** e **Ficha** opcional. Deixe **Item pai** em branco para criar um item no primeiro nível. Para criar um subnível, vincule um único pai. Vincule uma única ficha para exibir seu conteúdo. Preserve o identificador ao renomear um item para manter seus links diretos.
 
 Em produção, a árvore inclui itens **Publicada**. A prévia também inclui **Rascunho** e **Em revisão**. Arquivar um item oculta seus descendentes. A ficha vinculada segue o filtro editorial. Um item com ficha indisponível ainda pode servir como grupo se tiver descendentes visíveis. Os identificadores `atualizacoes` e `beneficios` habilitam, respectivamente, a lista de atualizações e a exibição do salário mínimo na página. Para publicar mudanças da base, gere uma nova implantação.
+
+### Vínculos, notas e busca
+
+A consulta associa os nomes e as siglas inequívocos aos assuntos disponíveis no catálogo. A busca ignora acentos e diferenças de maiúsculas e minúsculas, exige todos os termos separados por espaço e mantém os ancestrais dos resultados na árvore.
+
+Para citar uma fonte no texto de uma ficha, escreva `[^identificador]` após o trecho e use como identificador o campo **ID** da fundamentação que vincula a ficha à fonte. A consulta atribui um número à nota na lista **Fontes oficiais**. O número leva à referência na própria página e o título da fonte abre o documento em outra aba.
