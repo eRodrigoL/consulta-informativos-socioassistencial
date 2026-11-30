@@ -121,7 +121,10 @@
       placeholder="Buscar nos assuntos" [value]="busca()"
       (input)="busca.set(campo.value); menuAberto.set(true)"
       (keydown.escape)="busca.set('')" />
-    <span>Desenvolvedor <a href="https://github.com/eRodrigoL">eRodrigoL</a></span>
+    <span class="footer-credit">
+      <span>Desenvolvedor</span>
+      <a href="https://github.com/eRodrigoL" target="_blank" rel="noopener">eRodrigoL</a>
+    </span>
   </div>
 </footer>
 
