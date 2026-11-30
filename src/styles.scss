@@ -187,6 +187,37 @@ footer { padding-block: 1rem; border-top: 1px solid var(--border); font-size: .8
   }
 }
 
+@media (max-width: 22em) {
+  app-root:has(> .explore-page) { height: auto; }
+  .explore-page {
+    --faixa-credito: 2.5rem;
+    min-height: calc(100dvh + var(--faixa-credito));
+  }
+  .explore-page .topic-sidebar { max-height: 100dvh; }
+  .explore-page .topic-detail {
+    overflow: visible;
+    padding-inline: .65rem;
+  }
+  .consulta-footer {
+    position: sticky;
+    /* Mantém a busca visível enquanto a faixa do crédito fica abaixo da janela. */
+    bottom: calc(-1 * var(--faixa-credito));
+    z-index: 2;
+    padding-bottom: 0;
+    background: #fbf7f0;
+  }
+  .consulta-footer .wrap {
+    display: grid;
+    grid-template-rows: auto var(--faixa-credito);
+    gap: 0;
+  }
+  .consulta-footer input {
+    width: 100%;
+    font-size: 1rem;
+  }
+  .consulta-footer .footer-credit { justify-self: center; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .topic-sidebar, .topic-tree { transition: none; }
 }

@@ -43,12 +43,16 @@ const [fichas, fundamentos, documentos, parametros, revisoes, navegacao] = await
 
 const fontes = new Map(documentos.map(({ id, fields }) => [id, fields]));
 
-function referencia(ids, trecho, id) {
+function referencia(ids, trecho, id, urlTrecho) {
   const fonte = ids?.length === 1 ? fontes.get(ids[0]) : undefined;
   if (!fonte?.['URL oficial']?.startsWith('https://') || !fonte.Título || !trecho) {
     throw new Error('A publicação exige uma fonte oficial com referência específica.');
   }
-  return { id, titulo: fonte.Título, url: fonte['URL oficial'], trecho };
+  const url = urlTrecho?.trim() || fonte['URL oficial'];
+  if (!url.startsWith('https://')) {
+    throw new Error(`URL do trecho inválida: ${id}.`);
+  }
+  return { id, titulo: fonte.Título, url, trecho };
 }
 
 function podeExportar(situacao, aprovada) {
@@ -58,7 +62,7 @@ function podeExportar(situacao, aprovada) {
 function referenciasDaFicha(id) {
   return fundamentos
     .filter(({ fields }) => fields.Ficha?.includes(id))
-    .map(({ fields }) => referencia(fields.Fonte, fields['Referência específica'], fields.ID));
+    .map(({ fields }) => referencia(fields.Fonte, fields['Referência específica'], fields.ID, fields['URL do trecho']));
 }
 
 const publicaveis = fichas.filter(({ fields }) =>
@@ -128,7 +132,7 @@ const atualizacoes = revisoes
     efeitosEm: fields['Início dos efeitos'],
     fontes: (fields['Fundamentações da mudança'] ?? []).map((fundamentoId) => {
       const fundamento = fundamentosPorId.get(fundamentoId);
-      return referencia(fundamento?.Fonte, fundamento?.['Referência específica']);
+      return referencia(fundamento?.Fonte, fundamento?.['Referência específica'], fundamento?.ID, fundamento?.['URL do trecho']);
     }),
   }))
   .filter(({ titulo, resumo, publicadaEm, fontes }) => titulo && resumo && publicadaEm && fontes.length)
