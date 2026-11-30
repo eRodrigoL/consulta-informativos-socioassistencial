@@ -70,7 +70,6 @@ app-root:has(> .explore-page) { height: 100dvh; }
   color: inherit;
   font: inherit;
 }
-.consulta-footer span { text-align: right; }
 .consulta-footer input:focus-visible { outline: 2px solid var(--accent); }
 .topic-detail mark, .topic-tree mark { background: #f6d18b; color: inherit; }
 .topic-detail li[id^='nota-']:focus { outline: 2px solid var(--accent); }
@@ -155,6 +154,25 @@ app-root:has(> .explore-page) { height: 100dvh; }
 .topic-detail h1 { font: 700 clamp(1.4rem, 3vw, 2rem)/1.2 Georgia, serif; }
 .topic-detail p { margin-top: .65rem; }
 footer { padding-block: 1rem; border-top: 1px solid var(--border); font-size: .875rem; }
+.footer-credit {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.55em;
+  vertical-align: top;
+  white-space: nowrap;
+}
+.footer-credit span { font-size: .5625rem; line-height: 1; letter-spacing: -.01em; }
+.footer-credit a {
+  color: inherit;
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .07em;
+  text-decoration: none;
+  cursor: pointer;
+}
 
 @media (max-width: 620px) {
   .wrap { width: calc(100% - 2rem); }
