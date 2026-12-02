@@ -130,6 +130,9 @@ const atualizacoes = revisoes
     resumo: fields['Resumo público'],
     publicadaEm: fields['Data de publicação'],
     efeitosEm: fields['Início dos efeitos'],
+    fichas: (fields['Fichas relacionadas'] ?? [])
+      .map((fichaId) => fichasExportadas.get(fichaId))
+      .filter(Boolean),
     fontes: (fields['Fundamentações da mudança'] ?? []).map((fundamentoId) => {
       const fundamento = fundamentosPorId.get(fundamentoId);
       return referencia(fundamento?.Fonte, fundamento?.['Referência específica'], fundamento?.ID, fundamento?.['URL do trecho']);
