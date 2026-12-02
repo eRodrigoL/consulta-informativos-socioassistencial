@@ -27,7 +27,7 @@ app-root {
 }
 router-outlet + * { flex: 1; }
 a { color: inherit; text-underline-offset: .2em; }
-a:focus-visible, button:focus-visible, summary:focus-visible {
+a:focus-visible, button:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
@@ -163,31 +163,30 @@ app-root:has(> .explore-page) { height: 100dvh; }
   transition: opacity 180ms ease;
 }
 .menu-recolhido .topic-tree { opacity: 0; }
-.topic-tree summary {
+.topic-tree .topic-branch {
   display: grid;
   grid-template-columns: .95rem minmax(0, 1fr);
   align-items: start;
   font-weight: 700;
   cursor: pointer;
 }
-.topic-tree summary::-webkit-details-marker { display: none; }
-.topic-tree summary::before {
+.topic-tree .topic-branch::before {
   content: '';
   width: .45rem;
   height: .45rem;
-  margin: .9rem auto 0;
+  margin: .4rem auto 0;
   border: solid var(--accent);
   border-width: 0 2px 2px 0;
   transform: rotate(-45deg);
 }
-.topic-tree details[open] > summary::before { transform: rotate(45deg); }
+.topic-tree .topic-branch[aria-expanded="true"]::before { transform: rotate(45deg); }
 .topic-children {
   display: grid;
   margin-inline-start: .45rem;
   padding-inline-start: .45rem;
   border-inline-start: 1px solid var(--border);
 }
-:is(.topic-tree, .topic-children) > :is(a, details) + :is(a, details) {
+.topic-node + .topic-node {
   border-block-start: 1px solid var(--row-divider);
 }
 .topic-tree a {
