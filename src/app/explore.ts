@@ -1,4 +1,4 @@
-import { DOCUMENT, NgTemplateOutlet, formatDate } from '@angular/common';
+import { DatePipe, DOCUMENT, NgTemplateOutlet, formatDate } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, computed, inject, isDevMode, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -44,6 +44,7 @@ interface Atualizacao {
   resumo: string;
   publicadaEm: string;
   efeitosEm?: string;
+  fichas?: string[];
   fontes: Referencia[];
 }
 
@@ -73,7 +74,7 @@ const siglas: Record<string, string[]> = {
 const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 
 @Component({
-  imports: [RouterLink, NgTemplateOutlet],
+  imports: [RouterLink, NgTemplateOutlet, DatePipe],
   host: { class: 'explore-page' },
   templateUrl: './explore.html',
 })
@@ -165,8 +166,39 @@ export class Explore {
     });
     return filtrar(this.arvore());
   });
+  private readonly itensPorFicha = computed(() => {
+    const itens = new Map<string, ItemConsulta>();
+    const visitar = (ramos: ItemConsulta[]) => {
+      for (const ramo of ramos) {
+        if (ramo.fichaId && !itens.has(ramo.fichaId)) itens.set(ramo.fichaId, ramo);
+        visitar(ramo.filhos ?? []);
+      }
+    };
+    visitar(this.arvore());
+    return itens;
+  });
+
+  protected linksDaAtualizacao(atualizacao: Atualizacao) {
+    return (atualizacao.fichas ?? []).flatMap((id) => {
+      const ficha = this.fichas().get(id);
+      if (!ficha) return [];
+      const item = this.itensPorFicha().get(id);
+      return [{
+        id,
+        titulo: ficha.titulo,
+        params: { secao: item?.id ?? null, beneficio: null, ficha: item ? null : id },
+      }];
+    });
+  }
+
   protected readonly item = computed(() => {
     const params = this.params();
+    const fichaId = params.get('ficha');
+    const ficha = fichaId && this.fichas().get(fichaId);
+    if (ficha && this.atualizacoes().some((revisao) => revisao.fichas?.includes(ficha.id))) {
+      const item = this.itensPorFicha().get(ficha.id);
+      return item ?? { id: ficha.id, fichaId: ficha.id, rotulo: ficha.titulo };
+    }
     // Links anteriores das fichas usam o parâmetro beneficio.
     const id = params.get('beneficio') ?? params.get('secao') ?? 'atualizacoes';
     if (this.termos().length) {

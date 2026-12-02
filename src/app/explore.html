@@ -42,21 +42,29 @@
       <p>{{ termos().length ? 'Nenhum assunto corresponde à busca.' : 'Nenhum assunto disponível.' }}</p>
     } @else if (item()?.id === 'atualizacoes') {
       <p><strong>Últimos 30 dias</strong></p>
-      @for (atualizacao of atualizacoes(); track atualizacao.id) {
-        <section>
-          <h3><ng-container *ngTemplateOutlet="texto; context: { $implicit: atualizacao.titulo }" /></h3>
-          <time [attr.datetime]="atualizacao.publicadaEm">{{ atualizacao.publicadaEm }}</time>
-          <p><ng-container *ngTemplateOutlet="texto; context: { $implicit: atualizacao.resumo }" /></p>
-          @if (atualizacao.efeitosEm; as data) {
-            <p>Início dos efeitos: <time [attr.datetime]="data">{{ data }}</time></p>
+      @if (atualizacoes().length) {
+        <ul>
+          @for (atualizacao of atualizacoes(); track atualizacao.id) {
+            <li>
+              <strong><ng-container *ngTemplateOutlet="texto; context: { $implicit: atualizacao.titulo }" /></strong>
+              @for (link of linksDaAtualizacao(atualizacao); track link.id) {
+                <div><a routerLink="/explorar" [queryParams]="link.params"
+                  queryParamsHandling="merge" (click)="seguirVinculo($event, link.id)">{{ link.titulo }}</a></div>
+              }
+              <time [attr.datetime]="atualizacao.publicadaEm">{{ atualizacao.publicadaEm | date:'dd/MM/yyyy':'UTC' }}</time>
+              <p><ng-container *ngTemplateOutlet="texto; context: { $implicit: atualizacao.resumo }" /></p>
+              @if (atualizacao.efeitosEm; as data) {
+                <p>Início dos efeitos: <time [attr.datetime]="data">{{ data | date:'dd/MM/yyyy':'UTC' }}</time></p>
+              }
+              <ul>
+                @for (fonte of atualizacao.fontes; track $index) {
+                  <li><a target="_blank" rel="noopener" [href]="fonte.url">{{ fonte.titulo }}</a> · {{ fonte.trecho }}</li>
+                }
+              </ul>
+            </li>
           }
-          <ul>
-            @for (fonte of atualizacao.fontes; track $index) {
-              <li><a target="_blank" rel="noopener" [href]="fonte.url">{{ fonte.titulo }}</a> · {{ fonte.trecho }}</li>
-            }
-          </ul>
-        </section>
-      } @empty {
+        </ul>
+      } @else {
         <p>Nenhuma atualização publicada neste período.</p>
       }
     } @else if (beneficio(); as ficha) {
@@ -109,7 +117,7 @@
       @if (item()?.filhos; as filhos) {
         <ul>
           @for (filho of filhos; track filho.id) {
-            <li><a routerLink="/explorar" [queryParams]="{ secao: filho.id, beneficio: null }" queryParamsHandling="merge"><ng-container *ngTemplateOutlet="destaque; context: { $implicit: filho.rotulo }" /></a></li>
+            <li><a routerLink="/explorar" [queryParams]="{ secao: filho.id, beneficio: null, ficha: null }" queryParamsHandling="merge"><ng-container *ngTemplateOutlet="destaque; context: { $implicit: filho.rotulo }" /></a></li>
           }
         </ul>
       }
@@ -153,7 +161,7 @@
       <sup><a [attr.href]="'#nota-' + numero" [attr.aria-label]="'Nota ' + numero"
         (click)="irParaNota($event, numero)">{{ numero }}</a></sup>
     } @else if (parte.destino; as destino) {
-      <a routerLink="/explorar" [queryParams]="{ secao: destino, beneficio: null }"
+      <a routerLink="/explorar" [queryParams]="{ secao: destino, beneficio: null, ficha: null }"
         queryParamsHandling="merge" (click)="seguirVinculo($event, destino)"><ng-container *ngTemplateOutlet="destaque; context: { $implicit: parte.texto }" /></a>
     } @else {
       <ng-container *ngTemplateOutlet="destaque; context: { $implicit: parte.texto }" />
@@ -184,7 +192,7 @@
     @let aberto = caminhoAtivo().has(ramo.id);
     <div class="topic-node">
       <a routerLink="/explorar"
-        [queryParams]="{ secao: ramo.id, beneficio: null }"
+        [queryParams]="{ secao: ramo.id, beneficio: null, ficha: null }"
         queryParamsHandling="merge"
         (click)="seguirVinculo($event, ramo.id)"
         [attr.aria-current]="item()?.id === ramo.id ? 'page' : null"
