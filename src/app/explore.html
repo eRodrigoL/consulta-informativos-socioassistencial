@@ -181,17 +181,22 @@
 
 <ng-template #ramos let-itens>
   @for (ramo of itens; track ramo.id) {
-    @if (ramo.filhos) {
-      <details open>
-        <summary>
-          <a routerLink="/explorar" [queryParams]="{ secao: ramo.id, beneficio: null }" queryParamsHandling="merge" (click)="seguirVinculo($event, ramo.id)" [attr.aria-current]="item()?.id === ramo.id ? 'page' : null"><ng-container *ngTemplateOutlet="destaque; context: { $implicit: ramo.rotulo }" /></a>
-        </summary>
+    @let aberto = caminhoAtivo().has(ramo.id);
+    <div class="topic-node">
+      <a routerLink="/explorar"
+        [queryParams]="{ secao: ramo.id, beneficio: null }"
+        queryParamsHandling="merge"
+        (click)="seguirVinculo($event, ramo.id)"
+        [attr.aria-current]="item()?.id === ramo.id ? 'page' : null"
+        [attr.aria-expanded]="ramo.filhos ? aberto : null"
+        [class.topic-branch]="ramo.filhos">
+        <span><ng-container *ngTemplateOutlet="destaque; context: { $implicit: ramo.rotulo }" /></span>
+      </a>
+      @if (ramo.filhos && aberto) {
         <div class="topic-children">
           <ng-container *ngTemplateOutlet="ramos; context: { $implicit: ramo.filhos }" />
         </div>
-      </details>
-    } @else {
-      <a routerLink="/explorar" [queryParams]="{ secao: ramo.id, beneficio: null }" queryParamsHandling="merge" (click)="seguirVinculo($event, ramo.id)" [attr.aria-current]="item()?.id === ramo.id ? 'page' : null"><ng-container *ngTemplateOutlet="destaque; context: { $implicit: ramo.rotulo }" /></a>
-    }
+      }
+    </div>
   }
 </ng-template>

@@ -13,3 +13,12 @@ export function localizarItem(itens: ItemConsulta[], id: string): ItemConsulta |
   }
   return undefined;
 }
+
+export function caminhoDoItem(itens: ItemConsulta[], id: string): string[] {
+  for (const item of itens) {
+    if (item.id === id) return [id];
+    const caminho = item.filhos && caminhoDoItem(item.filhos, id);
+    if (caminho?.length) return [item.id, ...caminho];
+  }
+  return [];
+}

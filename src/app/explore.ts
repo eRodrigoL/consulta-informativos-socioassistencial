@@ -5,7 +5,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { normalizar, padraoTexto, textoMapeado } from './texto-consulta';
-import { ItemConsulta, localizarItem } from './consulta';
+import { caminhoDoItem, ItemConsulta, localizarItem } from './consulta';
 
 interface Referencia {
   id?: string;
@@ -181,6 +181,10 @@ export class Explore {
       return localizarItem(this.arvoreFiltrada(), id) ?? primeiro(this.arvoreFiltrada());
     }
     return localizarItem(this.arvore(), id) ?? localizarItem(this.arvore(), 'atualizacoes') ?? this.arvore().at(0);
+  });
+  protected readonly caminhoAtivo = computed(() => {
+    const id = this.item()?.id;
+    return new Set(id ? caminhoDoItem(this.arvoreFiltrada(), id) : []);
   });
   protected readonly pagina = computed(() =>
     this.catalogo()?.paginas?.find(({ id }) => id === this.item()?.fichaId),
